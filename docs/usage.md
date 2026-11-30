@@ -60,10 +60,8 @@ and install either tool in the session if it is missing.
 The test and documentation helpers accept `build_isolation`.
 
 Tests and docs use the versions in `uv.lock`. The Qiskit helper installs the
-upstream version after synchronization.
-
-`minimums` sets `uv.lock` aside during sync and restores it before running
-tests. During sync, avoid concurrent commands that use the same lockfile.
+upstream version after synchronization. `minimums` sets `uv.lock` aside during
+sync and restores it before running tests.
 
 Documentation sessions install the locked docs dependencies and additionally
 install sphinx-autobuild for interactive HTML previews. Pass `--non-interactive`

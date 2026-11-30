@@ -112,15 +112,11 @@ def minimums(
     Set aside ``uv.lock`` during sync and restore it before running tests. Run this session sequentially.
     ``install_args`` are passed to uv sync for the current project.
     """
-    if any(arg.split("=", 1)[0] in {"--directory", "--project", "--script"} for arg in install_args):
-        session.error("The minimums session uses the current project. Use session.chdir() to select another project.")
-
     sync_args = ["--group", "test", *install_args]
     if not build_isolation:
         package = nox.project.load_toml()["project"]["name"]
         utils.prepare_build_env(session)
         sync_args = ["--group", "build", "--no-build-isolation-package", package, *sync_args]
-
     with _preserve_lockfile(session):
         session.run("uv", "sync", "--inexact", "--no-default-groups", "--resolution=lowest-direct", *sync_args)
     utils.run_pytest(session, pytest_args=["-Wdefault", *pytest_args])
