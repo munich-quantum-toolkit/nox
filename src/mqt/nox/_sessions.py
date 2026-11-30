@@ -46,7 +46,7 @@ def tests(
     pytest_args: Sequence[str] = (),
     extra_deps: Sequence[str] = (),
 ) -> None:
-    """Install the test group and run ``pytest`` with optional dependency overrides.
+    """Install the test group and run pytest with optional dependency overrides.
 
     ``install_args`` go to uv sync. ``pytest_args`` precede session.posargs. ``extra_deps`` are installed after
     synchronization, e.g., an upstream SDK. The test group must include ``pytest-cov`` for coverage.

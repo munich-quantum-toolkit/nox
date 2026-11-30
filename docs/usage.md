@@ -75,7 +75,7 @@ with `output_dir` if needed.
 
 ## Customizing a session
 
-Use `pytest_args` for fixed `pytest` flags or test paths, `install_args` for
+Use `pytest_args` for fixed pytest flags or test paths, `install_args` for
 `uv sync` options such as `--all-extras` or `--reinstall-package`, and
 `sphinx_args` for Sphinx options. Arguments after `--` are forwarded to the
 session's command. `mqt.nox.tests` also accepts `extra_deps` for dependency
