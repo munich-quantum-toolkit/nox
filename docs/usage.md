@@ -15,14 +15,14 @@ session:
 # dependencies = ["nox>=2026.10.20", "mqt-nox~=0.1.0"]
 # ///
 
+import mqt.nox
 import nox
-from mqt.nox import python
 
 
 @nox.session(python="3.14", reuse_venv=True)
 def tests(session: nox.Session) -> None:
     """Run the test suite."""
-    python.tests(session)
+    mqt.nox.tests(session)
 ```
 
 Add `mqt-nox~=0.1.0` to your project's development group as well. Run sessions
@@ -40,7 +40,7 @@ dependencies.
 
 Build isolation is enabled by default. For projects that build against
 dependencies in the session environment, pass `build_isolation=False`, e.g.,
-`python.tests(session, build_isolation=False)`. This adds the `build` group and
+`mqt.nox.tests(session, build_isolation=False)`. This adds the `build` group and
 disables isolation for the project package, whose name is read from
 `project.name`. Define that group with the project's Python build dependencies.
 With isolation disabled, the helpers also check for CMake and Ninja on `PATH`
@@ -52,13 +52,13 @@ import.
 
 ## Available helpers
 
-| Helper                     | Description                            |
-| -------------------------- | -------------------------------------- |
-| `python.lint(session)`     | Run all prek hooks                     |
-| `python.tests(session)`    | Run tests                              |
-| `python.minimums(session)` | Run tests with minimum dependencies    |
-| `python.qiskit(session)`   | Run tests against Qiskit's main branch |
-| `python.docs(session)`     | Build or serve documentation           |
+| Helper                      | Description                            |
+| --------------------------- | -------------------------------------- |
+| `mqt.nox.lint(session)`     | Run all prek hooks                     |
+| `mqt.nox.tests(session)`    | Run tests                              |
+| `mqt.nox.minimums(session)` | Run tests with minimum dependencies    |
+| `mqt.nox.qiskit(session)`   | Run tests against Qiskit's main branch |
+| `mqt.nox.docs(session)`     | Build or serve documentation           |
 
 The test and documentation helpers accept `build_isolation`.
 
@@ -75,7 +75,7 @@ install sphinx-autobuild for interactive HTML previews. The preview tool is not
 part of the project lockfile. Pass `--non-interactive` to build only, or
 `-- -b linkcheck` to check links.
 
-Use `python.stubs(session, modules=[...])` to generate nanobind stubs. Stub
+Use `mqt.nox.stubs(session, modules=[...])` to generate nanobind stubs. Stub
 generation installs the `build` group, which must include nanobind, and builds
 without isolation. Pass full module names such as `mqt.qmap.sc`. The default
 output directory follows the MQT layout, e.g., `python/mqt/qmap`. Override it
@@ -86,7 +86,7 @@ with `output_dir` if needed.
 Use `pytest_args` for fixed `pytest` flags or test paths, `install_args` for uv
 options such as `--all-extras` or `--reinstall-package`, and `sphinx_args` for
 Sphinx options. Arguments after `--` are forwarded to the session's command.
-`python.tests` also accepts `extra_deps` for dependency overrides installed
+`mqt.nox.tests` also accepts `extra_deps` for dependency overrides installed
 after synchronization.
 
 Use `utils` to compose custom sessions with additional dependency groups:
