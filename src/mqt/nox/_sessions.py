@@ -106,22 +106,24 @@ def minimums(
     install_args: Sequence[str] = (),
     pytest_args: Sequence[str] = (),
 ) -> None:
-    """Test the lowest supported versions of direct dependencies.
+    """Tests the lowest supported versions of direct dependencies.
 
-    With ``build_isolation=False``, install the build group and build in the session environment.
-    Set aside ``uv.lock`` during sync and restore it before running tests. Run this session sequentially.
-    ``install_args`` are passed to uv sync for the current project.
+    The session sets aside ``uv.lock`` during sync and restores it before running tests. It passes ``install_args`` to
+    ``uv sync`` for the current project.
+
+    With ``build_isolation=False``, the session installs the build group and builds the project in its environment.
     """
-    sync_args = ["--group", "test", *install_args]
-    if not build_isolation:
-        package = nox.project.load_toml()["project"]["name"]
-        utils.prepare_build_env(session)
-        sync_args = ["--group", "build", "--no-build-isolation-package", package, *sync_args]
+    sync_args = ["--inexact", "--no-default-groups", "--resolution=lowest-direct", "--group", "test", *install_args]
+
     with _preserve_lockfile(session):
         if not build_isolation:
-            # Resolve project metadata with build isolation before installing the build group.
-            session.run("uv", "lock", "--resolution=lowest-direct")
-        session.run("uv", "sync", "--inexact", "--no-default-groups", "--resolution=lowest-direct", *sync_args)
+            package = nox.project.load_toml()["project"]["name"]
+            utils.prepare_build_env(session)
+            sync_args = ["--group", "build", *sync_args]
+            session.run("uv", "sync", "--no-install-project", *sync_args)
+            sync_args = ["--no-build-isolation-package", package, *sync_args]
+        session.run("uv", "sync", *sync_args)
+
     utils.run_pytest(session, pytest_args=["-Wdefault", *pytest_args])
     session.run("uv", "pip", "tree")
 
