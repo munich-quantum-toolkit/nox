@@ -10,6 +10,12 @@ releases may include breaking changes.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-11-30
+
+### Fixed
+
+- 🐛 Reuse cached editable builds in `minimums` ([#9]) ([**@denialhaag**])
+
 ## [1.0.0] - 2026-11-30
 
 ### Added
@@ -18,11 +24,13 @@ releases may include breaking changes.
 
 <!-- Version links -->
 
-[Unreleased]: https://github.com/munich-quantum-toolkit/nox/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/munich-quantum-toolkit/nox/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/munich-quantum-toolkit/nox/releases/tag/v1.0.1
 [1.0.0]: https://github.com/munich-quantum-toolkit/nox/releases/tag/v1.0.0
 
 <!-- PR links -->
 
+[#9]: https://github.com/munich-quantum-toolkit/nox/pull/9
 [#1]: https://github.com/munich-quantum-toolkit/nox/pull/1
 
 <!-- Contributor -->
