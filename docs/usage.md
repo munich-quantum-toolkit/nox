@@ -38,9 +38,8 @@ dependencies change. Define a `test` dependency group containing `pytest` and
 `pytest-cov` and a `docs` group containing Sphinx and documentation
 dependencies.
 
-Build isolation is enabled by default, which suits Python-only projects. For
-Python-C++ projects that build against dependencies in the session environment,
-pass `build_isolation=False`, e.g.,
+Build isolation is enabled by default. For projects that build against
+dependencies in the session environment, pass `build_isolation=False`, e.g.,
 `python.tests(session, build_isolation=False)`. This adds the `build` group and
 disables isolation for the project package, whose name is read from
 `project.name`. Define that group with the project's Python build dependencies.

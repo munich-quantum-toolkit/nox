@@ -15,7 +15,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Sessions for Python-only and Python-C++ projects using uv dependency groups."""
+"""Sessions for Python projects using uv dependency groups."""
 
 from __future__ import annotations
 

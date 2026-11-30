@@ -12,8 +12,7 @@ releases may include breaking changes.
 
 ### Added
 
-- ✨ Add shared Nox session functions for Python-only and Python-C++ projects
-  ([#1]) ([**@denialhaag**])
+- ✨ Add shared Nox sessions for Python projects ([#1]) ([**@denialhaag**])
 
 <!-- Version links -->
 
