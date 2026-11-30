@@ -127,7 +127,7 @@ def stubs(
     output_dir: str | Path | None = None,
     stubgen_args: Sequence[str] = (),
 ) -> None:
-    """Build a nanobind package without isolation, generate its stubs, and run the MQT stub hooks.
+    """Generate nanobind stubs and format them.
 
     The ``build`` group must include nanobind. ``modules`` contains Python import names, e.g., ``mqt.qmap.sc``.
     MQT distribution names such as ``mqt-qmap`` determine the default output directory, e.g., ``python/mqt/qmap``.
