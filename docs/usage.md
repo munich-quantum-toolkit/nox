@@ -72,9 +72,10 @@ install sphinx-autobuild for interactive HTML previews. Pass `--non-interactive`
 to build only, or `-- -b linkcheck` to check links.
 
 Use `mqt.nox.stubs(session, modules=[...])` to generate nanobind stubs. Stub
-generation installs the `build` group, which must include nanobind. Pass full
-module names such as `mqt.qmap.sc`. The default output directory follows the MQT
-layout, e.g., `python/mqt/qmap`. Override it with `output_dir` if needed.
+generation installs the `build` group, which must include nanobind, and builds
+without isolation. Pass full module names such as `mqt.qmap.sc`. The default
+output directory follows the MQT layout, e.g., `python/mqt/qmap`. Override it
+with `output_dir` if needed.
 
 ## Customizing a session
 

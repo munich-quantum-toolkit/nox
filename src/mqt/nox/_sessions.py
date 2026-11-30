@@ -127,7 +127,7 @@ def stubs(
     output_dir: str | Path | None = None,
     stubgen_args: Sequence[str] = (),
 ) -> None:
-    """Generate nanobind stubs and run the MQT stub hooks.
+    """Build a nanobind package without isolation, generate its stubs, and run the MQT stub hooks.
 
     The ``build`` group must include nanobind. ``modules`` contains Python import names, e.g., ``mqt.qmap.sc``.
     MQT distribution names such as ``mqt-qmap`` determine the default output directory, e.g., ``python/mqt/qmap``.
@@ -137,7 +137,7 @@ def stubs(
         session.error("At least one nanobind module is required")
     package = nox.project.load_toml()["project"]["name"]
     module_prefix = package.replace("-", ".")
-    utils.install(session, groups=["build"])
+    utils.install(session, build_isolation=False)
     output_dir = Path(output_dir) if output_dir is not None else Path("python", *module_prefix.split("."))
     session.run(
         "python",
