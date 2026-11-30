@@ -1,9 +1,8 @@
 # Using the shared sessions
 
 Keep session names, Python versions, and repository-specific setup in your
-`noxfile.py`. The shared functions handle installation and common tasks.
-Importing `mqt.nox` sets uv as the default Nox environment backend. The
-installation helpers use this backend to select the session environment.
+`noxfile.py`. The shared functions handle installation and common tasks. Set uv
+as the default Nox environment backend as shown below.
 
 ## Getting started
 
@@ -17,6 +16,8 @@ session:
 
 import mqt.nox
 import nox
+
+nox.options.default_venv_backend = "uv"
 
 
 @nox.session(python="3.14", reuse_venv=True)
@@ -46,10 +47,6 @@ disables isolation for the project package, whose name is read from
 With isolation disabled, the helpers also check for CMake and Ninja on `PATH`
 and install either tool in the session if it is missing.
 
-If you use repo-review, ignore `NOX102` in `[tool.repo-review.ignore]`. That
-check looks for a backend assignment in `noxfile.py`, while `mqt.nox` sets it on
-import.
-
 ## Available helpers
 
 | Helper                      | Description                            |
@@ -71,15 +68,13 @@ installs the upstream version after project synchronization so `pytest` uses
 that version.
 
 Documentation sessions install the locked docs dependencies and additionally
-install sphinx-autobuild for interactive HTML previews. The preview tool is not
-part of the project lockfile. Pass `--non-interactive` to build only, or
-`-- -b linkcheck` to check links.
+install sphinx-autobuild for interactive HTML previews. Pass `--non-interactive`
+to build only, or `-- -b linkcheck` to check links.
 
 Use `mqt.nox.stubs(session, modules=[...])` to generate nanobind stubs. Stub
-generation installs the `build` group, which must include nanobind, and builds
-without isolation. Pass full module names such as `mqt.qmap.sc`. The default
-output directory follows the MQT layout, e.g., `python/mqt/qmap`. Override it
-with `output_dir` if needed.
+generation installs the `build` group, which must include nanobind. Pass full
+module names such as `mqt.qmap.sc`. The default output directory follows the MQT
+layout, e.g., `python/mqt/qmap`. Override it with `output_dir` if needed.
 
 ## Customizing a session
 

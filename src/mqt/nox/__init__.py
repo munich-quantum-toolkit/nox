@@ -17,10 +17,6 @@
 
 """Common session functions."""
 
-import nox
-
 from ._sessions import docs, lint, minimums, qiskit, stubs, tests
 
 __all__ = ["docs", "lint", "minimums", "qiskit", "stubs", "tests"]
-
-nox.options.default_venv_backend = "uv"  # ruff: ignore[non-empty-init-module]
