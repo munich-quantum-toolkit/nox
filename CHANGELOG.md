@@ -12,7 +12,7 @@ releases may include breaking changes.
 
 ### Fixed
 
-- 🐛 Fix `minimums` sessions when uv color output is enabled ([#10])
+- 🐛 Fix `minimums` with colored uv output or an empty build environment ([#10])
   ([**@denialhaag**])
 
 ## [1.0.1] - 2026-11-30

@@ -118,6 +118,9 @@ def minimums(
         utils.prepare_build_env(session)
         sync_args = ["--group", "build", "--no-build-isolation-package", package, *sync_args]
     with _preserve_lockfile(session):
+        if not build_isolation:
+            # Resolve project metadata with build isolation before installing the build group.
+            session.run("uv", "lock", "--resolution=lowest-direct")
         session.run("uv", "sync", "--inexact", "--no-default-groups", "--resolution=lowest-direct", *sync_args)
     utils.run_pytest(session, pytest_args=["-Wdefault", *pytest_args])
     session.run("uv", "pip", "tree")
