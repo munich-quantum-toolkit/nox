@@ -32,7 +32,7 @@ if TYPE_CHECKING:
 
 
 def lint(session: nox.Session) -> None:
-    """Run all prek hooks, forwarding the session arguments."""
+    """Runs all prek hooks and forwards the session arguments."""
     if shutil.which("prek") is None:
         session.install("prek")
     session.run("prek", "run", "--all-files", *session.posargs, external=True)
@@ -46,10 +46,12 @@ def tests(
     pytest_args: Sequence[str] = (),
     extra_deps: Sequence[str] = (),
 ) -> None:
-    """Install the test group and run pytest with optional dependency overrides.
+    """Installs the test group and runs pytest with optional dependency overrides.
 
-    ``install_args`` go to uv sync. ``pytest_args`` precede session.posargs. ``extra_deps`` are installed after
-    synchronization, e.g., an upstream SDK. The test group must include ``pytest-cov`` for coverage.
+    The session passes ``install_args`` to ``uv sync`` and prepends ``pytest_args`` to ``session.posargs``. It installs
+    ``extra_deps`` after synchronization, for example to test an upstream SDK.
+
+    Coverage requires ``pytest-cov`` in the test group.
     """
     utils.install(session, build_isolation=build_isolation, groups=["test"], install_args=install_args)
     utils.run_pytest(session, pytest_args=pytest_args, extra_deps=extra_deps)
@@ -62,7 +64,7 @@ def qiskit(
     install_args: Sequence[str] = (),
     pytest_args: Sequence[str] = (),
 ) -> None:
-    """Test against Qiskit's main branch after installing the locked baseline."""
+    """Tests against Qiskit's main branch after installing the locked baseline."""
     tests(
         session,
         build_isolation=build_isolation,
@@ -74,7 +76,7 @@ def qiskit(
 
 @contextmanager
 def _preserve_lockfile(session: nox.Session) -> Generator[None, None, None]:
-    """Set aside and restore the workspace lockfile."""
+    """Sets aside and restores the workspace lockfile."""
     workspace = session.run("uv", "--color", "never", "workspace", "dir", silent=True, stderr=None)
     if not workspace:
         session.error("Could not locate the uv workspace")
@@ -135,7 +137,7 @@ def docs(
     install_args: Sequence[str] = (),
     sphinx_args: Sequence[str] = (),
 ) -> None:
-    """Install the docs group and build or serve Sphinx documentation."""
+    """Installs the docs group and builds or serves Sphinx documentation."""
     utils.install(session, build_isolation=build_isolation, groups=["docs"], install_args=install_args)
     utils.run_sphinx(session, sphinx_args=sphinx_args)
 
@@ -147,11 +149,11 @@ def stubs(
     output_dir: str | Path | None = None,
     stubgen_args: Sequence[str] = (),
 ) -> None:
-    """Generate nanobind stubs and format them.
+    """Generates nanobind stubs and formats them.
 
-    The ``build`` group must include nanobind. ``modules`` contains Python import names, e.g., ``mqt.qmap.sc``.
-    MQT distribution names such as ``mqt-qmap`` determine the default output directory, e.g., ``python/mqt/qmap``.
-    Extra arguments go to nanobind.stubgen.
+    The ``build`` group must include nanobind. ``modules`` contains Python import names such as ``mqt.qmap.sc``. The
+    distribution name determines the default output directory. For example, ``mqt-qmap`` uses ``python/mqt/qmap``. The
+    session passes extra arguments to ``nanobind.stubgen``.
     """
     if not modules:
         session.error("At least one nanobind module is required")
