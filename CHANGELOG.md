@@ -10,7 +10,7 @@ releases may include breaking changes.
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-11-30
+## [1.0.0] - 2026-11-30
 
 ### Added
 
@@ -18,8 +18,8 @@ releases may include breaking changes.
 
 <!-- Version links -->
 
-[Unreleased]: https://github.com/munich-quantum-toolkit/nox/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/munich-quantum-toolkit/nox/releases/tag/v0.1.0
+[Unreleased]: https://github.com/munich-quantum-toolkit/nox/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/munich-quantum-toolkit/nox/releases/tag/v1.0.0
 
 <!-- PR links -->
 

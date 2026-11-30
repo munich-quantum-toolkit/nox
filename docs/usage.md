@@ -11,7 +11,7 @@ session:
 
 ```python
 # /// script
-# dependencies = ["nox>=2026.10.20", "mqt-nox~=0.1.0"]
+# dependencies = ["nox>=2026.10.20", "mqt-nox~=1.0.0"]
 # ///
 
 import mqt.nox
@@ -26,7 +26,7 @@ def tests(session: nox.Session) -> None:
     mqt.nox.tests(session)
 ```
 
-Add `mqt-nox~=0.1.0` to your project's development group as well. Run sessions
+Add `mqt-nox~=1.0.0` to your project's development group as well. Run sessions
 as usual:
 
 ```console

@@ -8,4 +8,4 @@ of changes, including minor and patch releases, please refer to the
 
 <!-- Version links -->
 
-[Unreleased]: https://github.com/munich-quantum-toolkit/nox/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/munich-quantum-toolkit/nox/compare/v1.0.0...HEAD
