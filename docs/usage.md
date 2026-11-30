@@ -59,13 +59,9 @@ and install either tool in the session if it is missing.
 
 The test and documentation helpers accept `build_isolation`.
 
-Installation uses a single `uv sync --locked`, which fails if `uv.lock` is out
-of date instead of updating it. With build isolation disabled, uv installs the
-build dependencies before building the project in the same environment. The
-minimum-dependency helper resolves independently of `uv.lock` and installs the
-build and test groups first when isolation is disabled. The Qiskit helper
-installs the upstream version after project synchronization so `pytest` uses
-that version.
+Tests and docs use the versions in `uv.lock`. The Qiskit helper installs the
+upstream version after synchronization. `minimums` sets `uv.lock` aside during
+sync and restores it before running tests.
 
 Documentation sessions install the locked docs dependencies and additionally
 install sphinx-autobuild for interactive HTML previews. Pass `--non-interactive`
@@ -79,11 +75,11 @@ with `output_dir` if needed.
 
 ## Customizing a session
 
-Use `pytest_args` for fixed `pytest` flags or test paths, `install_args` for uv
-options such as `--all-extras` or `--reinstall-package`, and `sphinx_args` for
-Sphinx options. Arguments after `--` are forwarded to the session's command.
-`mqt.nox.tests` also accepts `extra_deps` for dependency overrides installed
-after synchronization.
+Use `pytest_args` for fixed pytest flags or test paths, `install_args` for
+`uv sync` options such as `--all-extras` or `--reinstall-package`, and
+`sphinx_args` for Sphinx options. Arguments after `--` are forwarded to the
+session's command. `mqt.nox.tests` also accepts `extra_deps` for dependency
+overrides installed after synchronization.
 
 Use `utils` to compose custom sessions with additional dependency groups:
 
