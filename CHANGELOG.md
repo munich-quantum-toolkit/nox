@@ -10,6 +10,13 @@ releases may include breaking changes.
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-11-30
+
+### Fixed
+
+- 🐛 Fix `minimums` with colored uv output or an empty build environment ([#10])
+  ([**@denialhaag**])
+
 ## [1.0.1] - 2026-11-30
 
 ### Fixed
@@ -24,12 +31,14 @@ releases may include breaking changes.
 
 <!-- Version links -->
 
-[Unreleased]: https://github.com/munich-quantum-toolkit/nox/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/munich-quantum-toolkit/nox/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/munich-quantum-toolkit/nox/releases/tag/v1.0.2
 [1.0.1]: https://github.com/munich-quantum-toolkit/nox/releases/tag/v1.0.1
 [1.0.0]: https://github.com/munich-quantum-toolkit/nox/releases/tag/v1.0.0
 
 <!-- PR links -->
 
+[#10]: https://github.com/munich-quantum-toolkit/nox/pull/10
 [#9]: https://github.com/munich-quantum-toolkit/nox/pull/9
 [#1]: https://github.com/munich-quantum-toolkit/nox/pull/1
 
