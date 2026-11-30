@@ -75,7 +75,7 @@ def qiskit(
 @contextmanager
 def _preserve_lockfile(session: nox.Session) -> Generator[None, None, None]:
     """Set aside and restore the workspace lockfile."""
-    workspace = session.run("uv", "workspace", "dir", silent=True, stderr=None)
+    workspace = session.run("uv", "--color", "never", "workspace", "dir", silent=True, stderr=None)
     if not workspace:
         session.error("Could not locate the uv workspace")
     lockfile = Path(workspace.rstrip("\r\n")) / "uv.lock"
