@@ -20,6 +20,7 @@
 from __future__ import annotations
 
 import shutil
+from contextlib import contextmanager
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -27,7 +28,7 @@ import nox
 from mqt.nox import utils
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
+    from collections.abc import Generator, Sequence
 
 
 def lint(session: nox.Session) -> None:
@@ -71,6 +72,33 @@ def qiskit(
     )
 
 
+@contextmanager
+def _preserve_lockfile(session: nox.Session) -> Generator[None, None, None]:
+    """Set aside and restore the workspace lockfile."""
+    workspace = session.run("uv", "workspace", "dir", silent=True, stderr=None)
+    if not workspace:
+        session.error("Could not locate the uv workspace")
+    lockfile = Path(workspace.rstrip("\r\n")) / "uv.lock"
+    backup_dir = lockfile.with_name(".nox-uv-lock")
+    try:
+        backup_dir.mkdir()
+    except FileExistsError:
+        session.error(f"Lockfile backup directory {backup_dir} already exists. Check for an active session or backup.")
+
+    backup = backup_dir / lockfile.name
+    had_lockfile = lockfile.exists() or lockfile.is_symlink()
+    try:
+        if had_lockfile:
+            lockfile.replace(backup)
+        yield
+    finally:
+        if backup.exists() or backup.is_symlink():
+            backup.replace(lockfile)
+        elif not had_lockfile:
+            lockfile.unlink(missing_ok=True)
+        backup_dir.rmdir()
+
+
 def minimums(
     session: nox.Session,
     *,
@@ -78,32 +106,23 @@ def minimums(
     install_args: Sequence[str] = (),
     pytest_args: Sequence[str] = (),
 ) -> None:
-    """Test lowest direct dependencies without reading or changing uv.lock.
+    """Test the lowest supported versions of direct dependencies.
 
-    With ``build_isolation=False``, install the ``build`` and ``test`` groups before building the project.
-    Read the package name from ``project.name`` in pyproject.toml. ``install_args`` are passed to uv pip install.
+    With ``build_isolation=False``, install the build group and build in the session environment.
+    Set aside ``uv.lock`` during sync and restore it before running tests. Run this session sequentially.
+    ``install_args`` are passed to uv sync for the current project.
     """
-    install_command = [
-        "uv",
-        "pip",
-        "install",
-        "--upgrade",
-        "--resolution=lowest-direct",
-        *(["--group", "build"] if not build_isolation else []),
-        "--group",
-        "test",
-    ]
+    if any(arg.split("=", 1)[0] in {"--directory", "--project", "--script"} for arg in install_args):
+        session.error("The minimums session uses the current project. Use session.chdir() to select another project.")
+
+    sync_args = ["--group", "test", *install_args]
     if not build_isolation:
         package = nox.project.load_toml()["project"]["name"]
         utils.prepare_build_env(session)
-        session.run(*install_command, *install_args)
-        install_args = ["--no-build-isolation-package", package, *install_args]
-    session.run(
-        *install_command,
-        "--editable",
-        ".",
-        *install_args,
-    )
+        sync_args = ["--group", "build", "--no-build-isolation-package", package, *sync_args]
+
+    with _preserve_lockfile(session):
+        session.run("uv", "sync", "--inexact", "--no-default-groups", "--resolution=lowest-direct", *sync_args)
     utils.run_pytest(session, pytest_args=["-Wdefault", *pytest_args])
     session.run("uv", "pip", "tree")
 
