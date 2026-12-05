@@ -36,7 +36,7 @@ releases may include breaking changes.
 [1.0.1]: https://github.com/munich-quantum-toolkit/nox/releases/tag/v1.0.1
 [1.0.0]: https://github.com/munich-quantum-toolkit/nox/releases/tag/v1.0.0
 
-<!-- PR links -->
+<!-- PR links (sorted by PR number in descending order) -->
 
 [#10]: https://github.com/munich-quantum-toolkit/nox/pull/10
 [#9]: https://github.com/munich-quantum-toolkit/nox/pull/9
