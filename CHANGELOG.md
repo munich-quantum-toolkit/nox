@@ -10,6 +10,11 @@ releases may include breaking changes.
 
 ## [Unreleased]
 
+### Added
+
+- ✨ Allow selecting dependency groups in `mqt.nox.tests` via the `groups`
+  argument ([#26]) ([**@denialhaag**])
+
 ## [1.0.2] - 2026-11-30
 
 ### Fixed
@@ -38,6 +43,7 @@ releases may include breaking changes.
 
 <!-- PR links (sorted by PR number in descending order) -->
 
+[#26]: https://github.com/munich-quantum-toolkit/nox/pull/26
 [#10]: https://github.com/munich-quantum-toolkit/nox/pull/10
 [#9]: https://github.com/munich-quantum-toolkit/nox/pull/9
 [#1]: https://github.com/munich-quantum-toolkit/nox/pull/1
