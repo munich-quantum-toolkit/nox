@@ -42,18 +42,20 @@ def tests(
     session: nox.Session,
     *,
     build_isolation: bool = True,
+    groups: Sequence[str] = ("test",),
     install_args: Sequence[str] = (),
     pytest_args: Sequence[str] = (),
     extra_deps: Sequence[str] = (),
 ) -> None:
-    """Installs the test group and runs pytest with optional dependency overrides.
+    """Installs the selected dependency groups and runs pytest.
+
+    Pass ``groups`` to replace the default ``test`` group. Disabling build isolation also installs the ``build`` group.
+    The test environment must include ``pytest`` and ``pytest-cov``.
 
     The session passes ``install_args`` to ``uv sync`` and prepends ``pytest_args`` to ``session.posargs``. It installs
     ``extra_deps`` after synchronization, for example to test an upstream SDK.
-
-    Coverage requires ``pytest-cov`` in the test group.
     """
-    utils.install(session, build_isolation=build_isolation, groups=["test"], install_args=install_args)
+    utils.install(session, build_isolation=build_isolation, groups=groups, install_args=install_args)
     utils.run_pytest(session, pytest_args=pytest_args, extra_deps=extra_deps)
 
 
