@@ -81,18 +81,27 @@ Use `pytest_args` for fixed pytest flags or test paths, `install_args` for
 session's command. `mqt.nox.tests` also accepts `extra_deps` for dependency
 overrides installed after synchronization.
 
-Use `utils` to compose custom sessions with additional dependency groups:
+`mqt.nox.tests` installs the `test` group by default. Pass `groups` to replace
+that selection. For example, a plugin session can use `groups=["test-runner"]`
+if that group provides `pytest`, `pytest-cov`, and the plugins it needs. With
+`build_isolation=False`, the session still installs the `build` group.
+
+To add a group to the usual test dependencies, include `test` explicitly.
 
 ```python
-from mqt.nox import utils
-
-
 @nox.session(python="3.14", reuse_venv=True)
 def evaluation(session: nox.Session) -> None:
     """Run the evaluation tests."""
-    utils.install(session, build_isolation=False, groups=["test", "evaluation"])
-    utils.run_pytest(session, pytest_args=["eval/ph/tests"])
+    mqt.nox.tests(
+        session,
+        build_isolation=False,
+        groups=["test", "evaluation"],
+        pytest_args=["eval/ph/tests"],
+    )
 ```
+
+For custom steps between installation and pytest, call `mqt.nox.utils.install`
+and `mqt.nox.utils.run_pytest` separately.
 
 Repository-specific build steps and warning filters stay in the local session.
 Use `session.env` for environment settings. Maturin and other specialized build
