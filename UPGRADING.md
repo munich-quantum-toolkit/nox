@@ -6,6 +6,8 @@ of changes, including minor and patch releases, please refer to the
 
 ## [Unreleased]
 
+## [1.1.0]
+
 ### Selecting dependency groups for test sessions
 
 `mqt.nox.tests` now accepts a `groups` argument to select which dependency
@@ -21,4 +23,5 @@ mqt.nox.tests(session, groups=["test-runner"], pytest_args=["tests/plugins"])
 
 <!-- Version links -->
 
-[Unreleased]: https://github.com/munich-quantum-toolkit/nox/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/munich-quantum-toolkit/nox/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/munich-quantum-toolkit/nox/compare/v1.0.2...v1.1.0
