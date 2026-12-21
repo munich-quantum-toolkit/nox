@@ -10,6 +10,10 @@ releases may include breaking changes.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-21
+
+_If you are upgrading, please see [`UPGRADING.md`](UPGRADING.md#110)._
+
 ### Added
 
 - ✨ Allow selecting dependency groups in `mqt.nox.tests` via the `groups`
@@ -36,7 +40,8 @@ releases may include breaking changes.
 
 <!-- Version links -->
 
-[Unreleased]: https://github.com/munich-quantum-toolkit/nox/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/munich-quantum-toolkit/nox/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/munich-quantum-toolkit/nox/releases/tag/v1.1.0
 [1.0.2]: https://github.com/munich-quantum-toolkit/nox/releases/tag/v1.0.2
 [1.0.1]: https://github.com/munich-quantum-toolkit/nox/releases/tag/v1.0.1
 [1.0.0]: https://github.com/munich-quantum-toolkit/nox/releases/tag/v1.0.0
