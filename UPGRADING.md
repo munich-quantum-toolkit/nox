@@ -21,9 +21,6 @@ dependency groups can now use a single call to `mqt.nox.tests`.
 mqt.nox.tests(session, groups=["test-runner"], pytest_args=["tests/plugins"])
 ```
 
-To use `groups` in a project pinned to the 1.0 series, set the requirement to
-`mqt-nox~=1.1.0` in `noxfile.py` and `pyproject.toml`, then run `uv lock`.
-
 <!-- Version links -->
 
 [Unreleased]: https://github.com/munich-quantum-toolkit/nox/compare/v1.1.0...HEAD
