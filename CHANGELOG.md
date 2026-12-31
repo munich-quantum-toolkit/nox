@@ -10,6 +10,11 @@ releases may include breaking changes.
 
 ## [Unreleased]
 
+### Changed
+
+- ⚡ Run `uv sync` once in `minimums` when build isolation is disabled ([#42])
+  ([**@denialhaag**])
+
 ## [1.1.0] - 2026-12-21
 
 _If you are upgrading, please see [`UPGRADING.md`](UPGRADING.md#110)._
@@ -48,6 +53,7 @@ _If you are upgrading, please see [`UPGRADING.md`](UPGRADING.md#110)._
 
 <!-- PR links (sorted by PR number in descending order) -->
 
+[#42]: https://github.com/munich-quantum-toolkit/nox/pull/42
 [#26]: https://github.com/munich-quantum-toolkit/nox/pull/26
 [#10]: https://github.com/munich-quantum-toolkit/nox/pull/10
 [#9]: https://github.com/munich-quantum-toolkit/nox/pull/9
