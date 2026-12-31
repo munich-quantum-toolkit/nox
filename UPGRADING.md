@@ -6,6 +6,17 @@ of changes, including minor and patch releases, please refer to the
 
 ## [Unreleased]
 
+### Minimum dependencies without build isolation
+
+`mqt.nox.minimums(session, build_isolation=False)` now installs dependencies and
+builds the project in a single `uv sync`. In a fresh environment, resolution can
+fail if uv needs the build backend to determine the project version or
+dependencies.
+
+If your project relies on the backend for this metadata, use
+`mqt.nox.minimums(session)` to enable build isolation or declare the metadata
+statically in `pyproject.toml`.
+
 ## [1.1.0]
 
 ### Selecting dependency groups for test sessions

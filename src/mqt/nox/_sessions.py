@@ -116,16 +116,15 @@ def minimums(
     ``uv sync`` for the current project.
 
     With ``build_isolation=False``, the session installs the build group and builds the project in its environment.
+    In a fresh environment, uv must be able to resolve the project without loading its build backend.
     """
     sync_args = ["--inexact", "--no-default-groups", "--resolution=lowest-direct", "--group", "test", *install_args]
+    if not build_isolation:
+        package = nox.project.load_toml()["project"]["name"]
+        utils.prepare_build_env(session)
+        sync_args = ["--no-build-isolation-package", package, "--group", "build", *sync_args]
 
     with _preserve_lockfile(session):
-        if not build_isolation:
-            package = nox.project.load_toml()["project"]["name"]
-            utils.prepare_build_env(session)
-            sync_args = ["--group", "build", *sync_args]
-            session.run("uv", "sync", "--no-install-project", *sync_args)
-            sync_args = ["--no-build-isolation-package", package, *sync_args]
         session.run("uv", "sync", *sync_args)
 
     utils.run_pytest(session, pytest_args=["-Wdefault", *pytest_args])
